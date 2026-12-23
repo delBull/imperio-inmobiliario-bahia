@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imperio Inmobiliario · Bahía de Banderas</title>
+<meta name="description" content="Estrategia Maestro: apalancamiento perpetuo para construir un patrimonio inmobiliario en Bahía de Banderas.">
+<style>
+  :root{
+    --bg:#07131a; --bg2:#0b1f29; --card:rgba(255,255,255,.045); --line:rgba(255,255,255,.10);
+    --text:#eaf4f6; --muted:#9fb8c0; --gold:#e8b84b; --teal:#2fd4c4; --coral:#ff7a59; --green:#3ddc97;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:
+      radial-gradient(1200px 700px at 85% -10%, rgba(47,212,196,.18), transparent 60%),
+      radial-gradient(900px 600px at -10% 20%, rgba(232,184,75,.15), transparent 60%),
+      linear-gradient(180deg,#07131a 0%,#081821 55%,#050d12 100%);
+    color:var(--text); line-height:1.6; min-height:100vh; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+  header{padding:72px 0 40px;text-align:center}
+  .eyebrow{display:inline-block;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--teal);
+    border:1px solid rgba(47,212,196,.35);padding:6px 14px;border-radius:999px;margin-bottom:22px;background:rgba(47,212,196,.06)}
+  h1{font-size:clamp(32px,6vw,58px);line-height:1.05;font-weight:800;letter-spacing:-.02em}
+  h1 span{background:linear-gradient(92deg,var(--gold),#ffe6a3 45%,var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{max-width:720px;margin:20px auto 0;color:var(--muted);font-size:clamp(15px,2vw,18px)}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:28px 0 0}
+  .chip{font-size:13px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:#d7e9ee}
+  .chip b{color:var(--gold);font-weight:700}
+  section{padding:34px 0}
+  .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+  h2{font-size:clamp(22px,3.2vw,32px);font-weight:750;letter-spacing:-.01em;margin-bottom:14px}
+  h3{font-size:17px;font-weight:700;margin-bottom:8px}
+  p.small{color:var(--muted);font-size:14.5px}
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  .g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 20px;backdrop-filter:blur(6px)}
+  .card .val{font-size:26px;font-weight:800;letter-spacing:-.02em;color:var(--teal);margin-top:4px}
+  .card .val.gold{color:var(--gold)}
+  .card .lbl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .card p{font-size:14px;color:var(--muted);margin-top:8px}
+  .steps{list-style:none;display:grid;gap:12px;margin-top:6px}
+  .steps li{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .steps .n{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#07131a;background:linear-gradient(135deg,var(--gold),var(--teal))}
+  .pill{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+  .pill.a{background:rgba(232,184,75,.14);color:var(--gold);border:1px solid rgba(232,184,75,.35)}
+  .pill.b{background:rgba(47,212,196,.12);color:var(--teal);border:1px solid rgba(47,212,196,.32)}
+  .tag{display:inline-block;font-size:12px;margin:0 6px 6px 0;padding:3px 9px;border-radius:8px;background:rgba(255,255,255,.06);color:#cfe3e8}
+  .timeline{display:grid;gap:14px}
+  .tl{position:relative;padding:16px 18px 16px 22px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+  .tl:before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:4px;background:linear-gradient(180deg,var(--gold),var(--teal))}
+  .tl .yr{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
+  .calc{background:linear-gradient(180deg,rgba(47,212,196,.07),rgba(232,184,75,.05));border:1px solid rgba(47,212,196,.22);border-radius:22px;padding:24px}
+  .fields{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:16px 0 20px}
+  label{display:grid;gap:6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  input[type=number]{width:100%;background:rgba(0,0,0,.35);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:11px 12px;font-size:16px;font-weight:650;outline:none}
+  input[type=number]:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(47,212,196,.15)}
+  .out{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .out .card{padding:16px}
+  .out .val{font-size:21px}
+  .status{margin-top:16px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.25);font-size:14.5px}
+  .status.ok{border-color:rgba(61,220,151,.4);background:rgba(61,220,151,.08)}
+  .status.warn{border-color:rgba(232,184,75,.45);background:rgba(232,184,75,.08)}
+  .status.bad{border-color:rgba(255,122,89,.5);background:rgba(255,122,89,.09)}
+  .muted{color:var(--muted)}
+  footer{padding:44px 0 60px;text-align:center;color:var(--muted);font-size:13px}
+  footer .dot{color:var(--gold)}
+  a{color:var(--teal);text-decoration:none} a:hover{text-decoration:underline}
+  @media (max-width:560px){ header{padding-top:48px} .calc{padding:18px} }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="eyebrow">Estrategia Maestro · 2026</div>
+  <h1>Imperio Inmobiliario<br><span>Bahía de Banderas</span></h1>
+  <p class="lede">Apalancamiento perpetuo: usa tu casa como motor de inversión para construir, vender y reinvertir — sin liquidar el crédito mientras el ROI de construcción supere la tasa hipotecaria.</p>
+  <div class="chips">
+    <span class="chip">🏠 Casa original <b>$8.0M</b></span>
+    <span class="chip">🏦 Crédito 60% <b>$4.8M</b></span>
+    <span class="chip">🏗️ Obra <b>24 meses</b></span>
+    <span class="chip">🔑 Renta <b>$40k/mes</b></span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="motor">
+    <div class="kicker">01 · El motor financiero</div>
+    <h2>La hipoteca como palanca, no como peso</h2>
+    <p class="small">Supuestos base del plan. El objetivo es mantener la deuda trabajando mientras la plusvalía del desarrollo supera su costo.</p>
+    <div class="grid g4" style="margin-top:16px">
+      <div class="card"><div class="lbl">Valor casa original</div><div class="val gold">$8.0M</div><p>MXN · activo base y respaldo.</p></div>
+      <div class="card"><div class="lbl">Monto del crédito (60%)</div><div class="val">$4.8M</div><p>Capital para terreno, obra y fondo de mitigación.</p></div>
+      <div class="card"><div class="lbl">Tasa estimada</div><div class="val gold">13%</div><p>anual · interés mensual ≈ $52,000.</p></div>
+      <div class="card"><div class="lbl">Estrategia</div><div class="val" style="font-size:18px">Apalancamiento perpetuo</div><p>No se liquida el crédito mientras el ROI de construcción &gt; tasa.</p></div>
+    </div>
+  </section>
+
+  <section id="flujo">
+    <div class="kicker">02 · Optimización del flujo de efectivo</div>
+    <h2>Fondo de mitigación</h2>
+    <p class="small">En lugar de gastar el capital linealmente, el remanente del crédito trabaja todos los días.</p>
+    <ul class="steps" style="margin-top:16px">
+      <li><span class="n">1</span><div><h3>Inversión inicial</h3><p class="small">El monto del crédito (menos el costo del terreno y arranque de obra) se coloca en un vehículo líquido conservador — CETES / Sofipos — al 10–12% anual.</p></div></li>
+      <li><span class="n">2</span><div><h3>Retiro mensual de hipoteca</h3><p class="small">El pago mensual de la hipoteca se retira del fondo, no de tu bolsillo.</p></div></li>
+      <li><span class="n">3</span><div><h3>Pagos por etapas de obra</h3><p class="small">Los pagos al constructor se liberan por etapas conforme avanza la construcción.</p></div></li>
+      <li><span class="n">4</span><div><h3>El saldo sigue generando</h3><p class="small">Mientras espera, el saldo restante genera intereses y reduce el costo real del préstamo.</p></div></li>
+    </ul>
+  </section>
+
+  <section id="escenarios">
+    <div class="kicker">03 · Escenarios de desarrollo</div>
+    <h2>¿Casa de alta gama o cluster de casas?</h2>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card">
+        <span class="pill a">Opción A</span>
+        <h3>Casa de Alta Gama (Lujo)</h3>
+        <p><b>Enfoque:</b> mayor margen por unidad.</p>
+        <p><b>Ventaja:</b> alta plusvalía y atractivo para compradores extranjeros en Bahía.</p>
+        <p><b>Riesgo:</b> venta más lenta y mayor costo de construcción.</p>
+        <div style="margin-top:12px"><span class="tag">💎 Margen alto</span><span class="tag">🌎 Comprador extranjero</span><span class="tag">⏳ Rotación lenta</span></div>
+      </div>
+      <div class="card">
+        <span class="pill b">Opción B</span>
+        <h3>Cluster de Casas Pequeñas</h3>
+        <p><b>Enfoque:</b> velocidad de rotación y diversificación.</p>
+        <p><b>Ventaja:</b> se venden mucho más rápido; si una no se vende, las otras ya dieron liquidez.</p>
+        <p><b>Riesgo:</b> menor margen individual, pero mayor retorno anualizado (ROI).</p>
+        <div style="margin-top:12px"><span class="tag">⚡ Rotación rápida</span><span class="tag">🧩 Diversificación</span><span class="tag">📈 Mejor ROI anual</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="crecimiento">
+    <div class="kicker">04 · La fórmula de crecimiento</div>
+    <h2>Construir, vender, reinvertir</h2>
+    <div class="timeline" style="margin-top:16px">
+      <div class="tl"><div class="yr">Ciclo 1</div><h3>Crédito → Construcción → Venta → Utilidad</h3><p class="small">La casa original respalda el crédito; el capital construye la primera unidad y se vende.</p></div>
+      <div class="tl"><div class="yr">Ciclo 2</div><h3>Utilidad del Ciclo 1 → Construcción (sin deuda nueva) → Venta → Utilidad acumulada</h3><p class="small">La utilidad de la primera venta financia la siguiente obra y cubre la mensualidad mientras tanto.</p></div>
+      <div class="tl"><div class="yr">Ciclo 3+</div><h3>Reinversión de utilidades en múltiples unidades simultáneamente</h3><p class="small">El flujo creciente permite escalar a dos o más obras en paralelo y volver a apalancar.</p></div>
+      <div class="tl"><div class="yr">Meta final</div><h3>Mantener la deuda controlada mientras el flujo de caja neto supera el costo del interés</h3><p class="small">Terminar con múltiples propiedades libres de gravamen.</p></div>
+    </div>
+  </section>
+
+  <section id="calculadora">
+    <div class="kicker">05 · Calculadora</div>
+    <h2>Juega con los supuestos</h2>
+    <p class="small">Todo editable. Pagando solo intereses del crédito (no capital) y reinvirtiendo cada venta en la siguiente obra. Renta de $40k/mes empieza al tener 2 casas libres (una para vivir, una para rentar).</p>
+    <div class="calc" style="margin-top:16px">
+      <div class="fields">
+        <label>Casa original (M MXN)<input id="casa" type="number" step="0.1" value="8"></label>
+        <label>Crédito (% del valor)<input id="pct" type="number" step="1" value="60"></label>
+        <label>Tasa hipotecaria (% anual)<input id="tasa" type="number" step="0.1" value="13"></label>
+        <label>Terreno + construcción (M)<input id="obra" type="number" step="0.1" value="3.3"></label>
+        <label>Precio de venta por casa (M)<input id="venta" type="number" step="0.1" value="4.3"></label>
+        <label>Rendimiento inversión (% anual)<input id="inv" type="number" step="0.1" value="11"></label>
+        <label>Renta mensual (miles)<input id="renta" type="number" step="1" value="40"></label>
+      </div>
+      <div class="out" id="out"></div>
+      <div class="status" id="status"></div>
+    </div>
+    <p class="small" style="margin-top:12px">Supuestos ilustrativos: obra 24 meses por casa, una a la vez; reserva invertida al rendimiento indicado; ventas reinvertidas; sin impuestos (ISR) ni globo del crédito al vencimiento.</p>
+  </section>
+
+  <section id="contingencia">
+    <div class="kicker">06 · Plan de contingencia</div>
+    <h2>Si las cosas no salen como planeado</h2>
+    <div class="grid g3" style="margin-top:16px">
+      <div class="card"><h3>🔑 No venta inmediata</h3><p>Convertir la propiedad en renta (~$40,000/mes) para cubrir la hipoteca.</p></div>
+      <div class="card"><h3>💧 Falta de liquidez</h3><p>Refinanciamiento basado en la nueva plusvalía del terreno construido.</p></div>
+      <div class="card"><h3>📉 Caída de mercado</h3><p>Ajuste de precio estratégico: el margen de construcción permite descuentos sin entrar en pérdidas.</p></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <div>Pandora's Finance <span class="dot">·</span> Bahía de Banderas <span class="dot">·</span> 2026</div>
+  <div style="margin-top:6px">Documento informativo · no constituye asesoría financiera.</div>
+</footer>
+
+<script>
+(function(){
+  var ids = ["casa","pct","tasa","obra","venta","inv","renta"];
+  function el(id){ return document.getElementById(id); }
+  function n(id){ var v = parseFloat(el(id).value); return isNaN(v) ? 0 : v; }
+  function money(v){
+    if (!isFinite(v)) return "—";
+    return "$" + Math.round(v).toLocaleString("es-MX");
+  }
+  function mM(v){ return "$" + (v/1e6).toLocaleString("es-MX",{maximumFractionDigits:2}) + "M"; }
+  function calc(){
+    var casa = n("casa")*1e6, pct = n("pct"), tasa = n("tasa")/100;
+    var obra = n("obra")*1e6, venta = n("venta")*1e6, inv = n("inv")/100, renta = n("renta")*1000;
+    var credit = casa * pct/100;
+    var interest = credit * tasa / 12;
+    var r = inv/12;
+    var g = Math.pow(1+r, 24);
+    var B = r > 0 ? interest*(g-1)/r : interest*24;
+    var RES = r > 0 ? interest*(1-Math.pow(1+r,-24))/r : interest*24;
+    var R0 = credit - obra;
+    var Smin = obra + B - R0*(g-1);
+    var THR = (obra + RES + B)/g + obra;
+    var out = el("out"), st = el("status");
+    // simulacion mensual
+    var R = R0, m = 0, keep = 0, owned = 0, sold = 0, rentOn = 0, building = true, nxt = 24;
+    var keep1 = null, keep2 = null, exc = null, broke = null;
+    while (m < 720) {
+      m++;
+      R = R*(1+r) - interest + rentOn;
+      if (R < 0 && broke === null) { broke = m; break; }
+      if (building && m === nxt) {
+        if (keep === 0) {
+          if (R >= THR) { keep = 1; owned = 1; keep1 = m; R -= obra; nxt = m + 24; }
+          else { R += venta - obra; sold++; nxt = m + 24; }
+        } else if (keep === 1) {
+          keep = 2; owned = 2; keep2 = m; rentOn = renta;
+          if (R >= obra + RES) { R -= obra; nxt = m + 24; } else { building = false; }
+        } else if (owned < 3) {
+          owned = 3; exc = m; building = false;
+        }
+      }
+    }
+    var cards = [
+      ["Crédito", mM(credit)],
+      ["Pago solo intereses", money(interest) + "/mes"],
+      ["Reserva 24m (invertida)", mM(RES)],
+      ["Margen por casa", mM(venta - obra)],
+      ["Margen mínimo (no desfondar)", mM(Smin)],
+      ["Casa excedente (3ª)", exc ? "Año " + (exc/12).toFixed(1) : (broke ? "—" : "más de 60 años")]
+    ];
+    out.innerHTML = cards.map(function(c){
+      return '<div class="card"><div class="lbl">'+c[0]+'</div><div class="val">'+c[1]+'</div></div>';
+    }).join("");
+    var msg, cls;
+    var margen = venta - obra;
+    if (R0 <= 0 || broke !== null && keep1 === null) {
+      cls = "bad";
+      msg = "⚠️ Con estos números la reserva no alcanza para sostener la obra (se agota aprox. en " + (broke ? "el mes " + broke : "el primer ciclo") + "). Baja el costo de obra, sube el crédito o reduce la tasa.";
+    } else if (margen < Smin) {
+      cls = "warn";
+      msg = "🟠 Margen insuficiente: la reserva se va encogiendo. Necesitas venta ≥ " + mM(Smin) + " (hoy " + mM(venta) + ") para que la jugada sea sostenible.";
+    } else if (keep2) {
+      cls = "ok";
+      msg = "✅ Jugada viable. Con estos supuestos: 1ª casa libre en el año " + (keep1/12).toFixed(1) + " · 2ª casa libre (inicia renta " + money(rentOn) + "/mes) en el año " + (keep2/12).toFixed(1) + (exc ? " · 3ª casa excedente en el año " + (exc/12).toFixed(1) + "." : ".");
+    } else {
+      cls = "warn";
+      msg = "🟠 No se alcanzan 2 casas libres en 60 años con estos supuestos (la reserva crece muy lento). Sube el margen de venta o baja la obra.";
+    }
+    st.className = "status " + cls;
+    st.innerHTML = msg;
+  }
+  ids.forEach(function(id){ el(id).addEventListener("input", calc); });
+  calc();
+})();
+</script>
+</body>
+</html>
